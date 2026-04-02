@@ -1,0 +1,50 @@
+<div class="p-6">
+  <h1 class="text-2xl font-semibold mb-6">Sửa</h1>
+
+  <form (ngSubmit)="submitForm()" [formGroup]="editForm" class="space-y-6">
+    <div>
+      <label class="block font-medium mb-1"> Tên sách </label>
+      <input
+        formControlName="title"
+        type="text"
+        id="text"
+        class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+    <div>
+      <label class="block font-medium mb-1"> Số lượng </label>
+      <input
+        type="number"
+        formControlName="quantity"
+        id="quantity"
+        class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+    <div>
+      <label class="block font-medium mb-1"> Ảnh </label>
+      <input
+        type="text"
+        formControlName="coverImage"
+        id="coverImage"
+        class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1"> Thể loại </label>
+      <input
+        type="text"
+        id="genre"
+        formControlName="genre"
+        class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+    >
+      Submit
+    </button>
+  </form>
+</div>
