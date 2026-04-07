@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,12 +13,25 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
 })
 export class App {
-  title = 'my-app';
-  fullName = 'hoadv21';
-  age: number = 10;
+  // title = 'my-app';
+  // fullName = 'hoadv21';
 
-  sayHello() {
-    console.log('hello ');
-    alert('hello ' + this.fullName);
+  username: string = '';
+
+  data: any;
+  constructor(private router: Router) {
+    const data = localStorage.getItem('user');
+
+    if (data) {
+      const parsed = JSON.parse(data);
+      this.username = parsed.email;
+      this.data = parsed;
+    }
+    console.log(data);
+  }
+
+  logout() {
+    localStorage.removeItem('user');
+    this.router.navigateByUrl('/register');
   }
 }

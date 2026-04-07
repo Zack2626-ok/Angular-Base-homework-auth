@@ -26,5 +26,11 @@
 
 <div class="max-w-6xl mx-auto mt-10 px-4 text-center">
   <h1 class="text-4xl font-bold mb-4">Chào mừng đến với WEB2081 Angular</h1>
+  <p>hello {{ username }}</p>
+  @if (data) {
+    <button (click)="logout()" class="hover:text-gray-200">
+      Thoát tài khoản
+    </button>
+  }
   <router-outlet></router-outlet>
 </div>

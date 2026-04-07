@@ -23,14 +23,23 @@ export class Login {
     });
   }
 
+  ngOnInit() {
+    const data = localStorage.getItem('user');
+    if (data) {
+      alert('daco tai khoan ko the dang nhap');
+      this.router.navigateByUrl('/list');
+    }
+  }
+
   onSubmit() {
     this.http
-      .post(`http://localhost:3000/users`, this.loginForm.value)
+      .post<any>(`http://localhost:3000/login`, this.loginForm.value)
       .subscribe({
-        next: (data) => {
-          alert('them thanh cong');
-          this.router.navigateByUrl('/login');
-          this.loginForm.reset();
+        next: (res) => {
+          // alert('dang nhap thang cong');
+          localStorage.setItem('token', res.accessToken);
+          localStorage.setItem('user', JSON.stringify(res.user));
+          this.router.navigateByUrl('/list');
         },
         error: () => {
           alert('them that bai');

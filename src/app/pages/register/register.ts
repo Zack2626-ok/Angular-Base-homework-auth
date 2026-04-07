@@ -34,7 +34,7 @@ export class Register {
       .post(`http://localhost:3000/users`, this.registerForm.value)
       .subscribe({
         next: () => {
-          alert('them thanh cong');
+          alert('dang ki thanh cong');
           this.router.navigateByUrl('/login');
           this.registerForm.reset();
         },
